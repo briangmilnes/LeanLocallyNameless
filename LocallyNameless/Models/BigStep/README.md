@@ -1,9 +1,5 @@
 # BigStep: equivalence of big-step and call-by-value small-step reduction
 
-<style>
-.md-reader__markdown-content, .markdown-body, main, article { max-width: none !important; width: auto !important; }
-.md-reader__markdown-content td, .md-reader__markdown-content th { min-width: 0 !important; padding: .3em .8em !important; }
-</style>
 
 Language, from the header of `BigStep_Definitions.v` in Charguéraud's Rocq development: "Equivalence of big-step
 and small-step in call-by-value", on pure λ-terms. Terms, opening, local closure, `value`,

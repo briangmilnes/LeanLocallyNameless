@@ -1,9 +1,5 @@
 # ML: mini-ML
 
-<style>
-.md-reader__markdown-content, .markdown-body, main, article { max-width: none !important; width: auto !important; }
-.md-reader__markdown-content td, .md-reader__markdown-content th { min-width: 0 !important; padding: .3em .8em !important; }
-</style>
 
 Language, from the header of `ML_Definitions.v` in Charguéraud's Rocq development:
 "Preservation and Progress for mini-ML (CBV)". Types with ML type schemes (let-polymorphism);

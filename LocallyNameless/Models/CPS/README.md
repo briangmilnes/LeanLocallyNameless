@@ -1,9 +1,5 @@
 # CPS: correctness of the CPS transformation
 
-<style>
-.md-reader__markdown-content, .markdown-body, main, article { max-width: none !important; width: auto !important; }
-.md-reader__markdown-content td, .md-reader__markdown-content th { min-width: 0 !important; padding: .3em .8em !important; }
-</style>
 
 Language, from the header of `CPS_Definitions.v` in Charguéraud's Rocq development: "Correctness of the
 CPS-transformation", on λ-terms with constants. Paper: Charguéraud 2012, §5.5 and §6.9 — the

@@ -1,9 +1,5 @@
 # Lambda: the pure λ-calculus
 
-<style>
-.md-reader__markdown-content, .markdown-body, main, article { max-width: none !important; width: auto !important; }
-.md-reader__markdown-content td, .md-reader__markdown-content th { min-width: 0 !important; padding: .3em .8em !important; }
-</style>
 
 Language: untyped λ-terms in the locally nameless representation, with full β-reduction,
 call-by-value reduction, and parallel reduction. Charguéraud's Rocq development is in

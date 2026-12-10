@@ -1,9 +1,5 @@
 # ISK: the ISK system
 
-<style>
-.md-reader__markdown-content, .markdown-body, main, article { max-width: none !important; width: auto !important; }
-.md-reader__markdown-content td, .md-reader__markdown-content th { min-width: 0 !important; padding: .3em .8em !important; }
-</style>
 
 Language, from the header of `ISK_Confluence.v` in Charguéraud's Rocq development:
 "Confluence property for parallel reductions in the ISK system". The header marks the file
