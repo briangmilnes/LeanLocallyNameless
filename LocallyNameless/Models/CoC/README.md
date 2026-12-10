@@ -2,7 +2,7 @@
 
 Language, from the header of `CoC_Definitions.v` in Charguéraud's Rocq development: "Calculus
 of Constructions". The Rocq development is in
-https://github.com/charguer/formalmetacoq/tree/1308fc395d856f108b8902af060034ab0eac1a8b/ln;
+https://github.com/charguer/formalmetacoq/tree/master/ln;
 line counts are from `wc -l` at formalmetacoq commit `1308fc39`.
 
 All six files are modeled, in `namespace LN.CoC`. They build with 0 errors, 0 warnings,

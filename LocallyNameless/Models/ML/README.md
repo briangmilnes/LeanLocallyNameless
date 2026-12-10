@@ -4,7 +4,7 @@ Language, from the header of `ML_Definitions.v` in Charguéraud's Rocq developme
 "Preservation and Progress for mini-ML (CBV)". Types with ML type schemes (let-polymorphism);
 terms with patterns, `let`, recursive functions, natural numbers and addition, pairs, sums,
 references with a store, and exceptions. The Rocq development is in
-https://github.com/charguer/formalmetacoq/tree/1308fc395d856f108b8902af060034ab0eac1a8b/ln;
+https://github.com/charguer/formalmetacoq/tree/master/ln;
 line counts are from `wc -l` at formalmetacoq commit `1308fc39`.
 
 All three files are modeled, in `namespace LN.ML`. They build with 0 errors, 0 warnings,

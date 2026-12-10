@@ -1,8 +1,6 @@
 name = "LocallyNameless"
 version = "0.1.0"
 defaultTargets = ["LocallyNameless"]
-# Mathlib is pinned to the revision CSLib 5d861be6 uses.
-# CSLib is deliberately not required: this project builds its own locally nameless library.
 
 [[require]]
 name = "mathlib"

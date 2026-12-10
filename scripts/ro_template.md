@@ -202,7 +202,7 @@ Inversions ({OP|typing_prod_inv}, {OP|typing_abs_inv}), {OP|typing_weaken}, {OP|
 
 45. `README.md`
 https://github.com/briangmilnes/LeanLocallyNameless/blob/main/README.md
-Build status, the file and `Models/` tables, the findings, the differences from the paper, and the sections not yet modeled. Each `Models/<Family>/README.md` has the family's own table.
+Building, build status, the file and `Models/` tables, the size, proof-obligation and check-time comparison with the Rocq development, the comparison with CSLib, and the differences from the paper. Each `Models/<Family>/README.md` has the family's own table.
 
 =====SPLIT=====
 ## 5. Main results

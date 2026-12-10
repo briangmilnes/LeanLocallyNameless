@@ -3,7 +3,7 @@
 Language, from the header of `STLC_Core_Definitions.v` in Charguéraud's Rocq development: "Safety for Simply Typed
 Lambda Calculus (CBV)". Terms, `value`, `cbv`, and `beta` are those of `Models/Lambda/`.
 The Rocq development is in
-https://github.com/charguer/formalmetacoq/tree/1308fc395d856f108b8902af060034ab0eac1a8b/ln.
+https://github.com/charguer/formalmetacoq/tree/master/ln.
 
 | # | Lean file | Lines | Theorems | Rocq file (lines) | Main results |
 | - | --------- | ----- | -------- | ----------------- | ------------ |

@@ -242,7 +242,7 @@ Inversions (`typing_prod_inv` (line 121), `typing_abs_inv` (line 147)), `typing_
 
 45. `README.md`
 https://github.com/briangmilnes/LeanLocallyNameless/blob/main/README.md
-Build status, the file and `Models/` tables, the findings, the differences from the paper, and the sections not yet modeled. Each `Models/<Family>/README.md` has the family's own table.
+Building, build status, the file and `Models/` tables, the size, proof-obligation and check-time comparison with the Rocq development, the comparison with CSLib, and the differences from the paper. Each `Models/<Family>/README.md` has the family's own table.
 
 ## 3. TLC's locally nameless library (Rocq)
 
@@ -267,7 +267,7 @@ Re-exports the two files above and adds the cofinite tactics `gather_vars`, `pic
 ## 4. Mathlib
 
 1. Mathlib `Finset` and `Finset.sup`
-https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Data/Finset/Lattice/Fold.lean
+https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Data/Finset/Lattice/Fold.lean
 `Finset.sup` and `Finset.le_sup`, which `fresh` and `fresh_not_mem` in `LibVar.lean` use.
 
 ## 5. Main results

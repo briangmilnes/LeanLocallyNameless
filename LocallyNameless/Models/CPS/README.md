@@ -4,7 +4,7 @@ Language, from the header of `CPS_Definitions.v` in Charguéraud's Rocq developm
 CPS-transformation", on λ-terms with constants. Paper: Charguéraud 2012, §5.5 and §6.9 — the
 first recursive function on terms in the Rocq development that needs fresh names.
 The Rocq development is in
-https://github.com/charguer/formalmetacoq/tree/1308fc395d856f108b8902af060034ab0eac1a8b/ln;
+https://github.com/charguer/formalmetacoq/tree/master/ln;
 line counts are from `wc -l` at formalmetacoq commit `1308fc39`.
 
 All three files are modeled, in `namespace LN.CPS`. The Rocq `trm` has a constructor

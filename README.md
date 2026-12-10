@@ -3,7 +3,7 @@
 A Lean 4 model of Arthur Charguéraud, "The Locally Nameless Representation", Journal of
 Automated Reasoning 49(3), 2012 (https://doi.org/10.1007/s10817-011-9225-2), and of the 11
 families of Charguéraud's Rocq development
-(https://github.com/charguer/formalmetacoq/tree/1308fc395d856f108b8902af060034ab0eac1a8b/ln),
+(https://github.com/charguer/formalmetacoq/tree/master/ln),
 under the Rocq names.
 
 The 2012 article is the journal follow-up of B. Aydemir, A. Charguéraud, B. C. Pierce, R. Pollack,
@@ -15,11 +15,9 @@ and BigStep files are dated 2009. `STLC_Core_Safety.v` (2021), `Fsub_Definitions
 STLC_Ref soundness files (2023) are later rewrites.
 
 It depends on Mathlib only, for `Finset`; it does not use CSLib's locally nameless library or
-TLC. Mathlib is pinned to `31ce06ea`, the revision CSLib `5d861be6` uses; the toolchain is Lean
-v4.37.0-rc1 (`lean-toolchain`).
+TLC. Mathlib is `31ce06ea` (`lakefile.toml`); the toolchain is Lean v4.37.0-rc1 (`lean-toolchain`).
 
-The project was developed inside https://github.com/briangmilnes/StochasticLambdaCalculus
-(directory `LocallyNameless/`), where the plans it cites are kept. License: MIT (`LICENSE`).
+License: MIT (`LICENSE`).
 
 ## Building
 
@@ -43,7 +41,7 @@ families (`beta_church_rosser`, `BigStep.equivalence_result`, `STLC_Core.cpssmal
 
 The language-independent files carry the names of TLC's files (`LibVar.v`, `LibEnv.v`); the
 language files live under `LocallyNameless/Models/<Family>/` and carry the names of the files of
-Charguéraud's Rocq development in https://github.com/charguer/formalmetacoq/tree/1308fc395d856f108b8902af060034ab0eac1a8b/ln.
+Charguéraud's Rocq development in https://github.com/charguer/formalmetacoq/tree/master/ln.
 Each file opens with a table mapping the paper's definitions and lemmas to Lean names.
 Every declaration is in namespace `LN`; families with their own term syntax use a sub-namespace
 (`LN.<Family>`). Per-file counts are in each `Models/<Family>/README.md`. Theorem counts are `grep -cE '^(@[...] )?(theorem|lemma)'`.
@@ -151,7 +149,7 @@ does not list them: `Fsub_Part1A.v` (type error at line 86) and the three STLC_D
 ## Comparison with CSLib
 
 CSLib (`5d861be6`, `Cslib/Languages/LambdaCalculus/LocallyNameless/`, in
-https://github.com/leanprover/cslib/tree/5d861be63267a0680e6123f6a0e90a56b4c9fc22) is the other locally
+https://github.com/leanprover/cslib/tree/main) is the other locally
 nameless development in Lean. Counts are `wc -l` and the regex
 `^(@[...] )?(private )?(theorem|lemma)`; measured 2026-12-10.
 
@@ -183,34 +181,6 @@ normalization (`Leftmost.normalization`), strong normalization (untyped helper l
 `strong_norm` for STLC by saturated sets), and multi-substitution and multiple application
 (`MultiSubst`, `MultiApp`; the paper's §3.5 describes multi-substitution without defining it).
 
-Differences in design:
-
-| # | Aspect | CSLib | This project |
-| - | ------ | ----- | ------------ |
-| 1 | Organization and names | by topic (`Untyped`, `Stlc`, `Fsub`); its own names (`Term`, `LC`, `FullBeta`, `Typing.preservation`) | the Rocq development's 11 families, file names and lemma names, kept even where a descriptive name would read better (for example `red_out` for "an `R` step is preserved by substituting a locally closed term"); each file's header table maps Rocq name → Lean name |
-| 2 | Atoms | generic `Term (Var : Type u)`; fresh names from the class `HasFresh Var` (`fresh : Finset α → α`, `fresh_notMem`) | `Atom := ℕ`, `fresh L := L.sup id + 1` |
-| 3 | Trusted part | not separated | the Rocq development's `_Definitions` (trusted) / `_Infrastructure` (proofs only) split |
-| 4 | Automation | `grind`: 548 uses in the 28 files | no `grind`; the TLC tactics of `LibLN.lean` (`pick_fresh`, `pick_fresh … from`, `pick_freshes`, `apply_fresh`, `exists_fresh`, `notin_solve`, `fresh_solve`) gather the cofinite set from the context, as in the Rocq development; the remaining sites name the set explicitly, with the lemma `exists_fresh L` or a rule applied to `L ∪ …` |
-| 5 | Closures of relations | Mathlib `Relation.ReflTransGen` | `LibRelation.star_ wf R`, whose reflexive rule has the Rocq development's well-formedness premise |
-| 6 | Environments | `Context` with class interfaces (`HasWellFormed`, …) | TLC's `LibEnv`: `E & x ~ v`, `binds`, `ok`, `extends`, under TLC's names |
-| 7 | Source | its own development | the paper first (Lambda, STLC_Core), then the Rocq development; the paper's §3.7 error recorded as `subst_as_close_open_false` |
-| 8 | Repetition across languages | a separate `Term` for `Untyped` and for `Fsub`; no generic syntax | a separate `trm` per family; no generic syntax; copying measured at 43–89% of infrastructure declarations (STLC_Data, STLC_Exn, STLC_Ref READMEs) |
-
-## Findings
-
-| # | Paper statement | Finding | Lean |
-| - | --------------- | ------- | ---- |
-| 1 | subst as close open (§3.7): `[x → u] t = (\x t)^u`, stated with no hypothesis | False. Counterexample `t = bvar 0`: the left side is `bvar 0`, the right side is `u`. It holds under `lc t`. | `subst_as_close_open_false`; `subst_as_close_open` with `lc t` |
-| 2 | subst intro (§3.7), footnote 1: holds without `lc u` | Confirmed; proved without `lc u`. | `subst_intro` |
-| 3 | The Rocq file `STLC_Core_Safety.v` assumes `Parameter cpssmall` and its characterization | Removed: `cpssmall` is an inductive judgment and the characterization is a theorem. | `cpssmall_characterization` |
-| 4 | The Rocq lemmas `red_all_to_through` (`Lambda_Infrastructure.v`) and `beta_reds_to_reds` (`BigStep_Equivalence.v`) | One hypothesis of each is unused (`red_regular R`; `value v`); kept, prefixed `_`, to match the Rocq statements. | `red_all_to_through`, `BigStep.beta_reds_to_reds` |
-| 5 | The Rocq files `BigStep_*.v` reuse the names `beta`, `beta_star` for call-by-value reduction | Kept: the family is in `namespace LN.BigStep`, where `beta` is an `abbrev` of the paper's `cbv`; Lambda's `LN.beta` is full β (paper §4.5). | `BigStep_Definitions.lean` |
-| 6 | The Rocq file `ML_Soundness.v` ends `typing_stability` with `Admitted` ("COQBUG") | True; proved by a 19-case induction on typing, so ML preservation has no unproved dependency. | `LN.ML.typing_stability` |
-| 7 | The Rocq declarations `Parameter typ_exn` and `typ_exn_fresh` (`ML_Definitions.v`), `Parameter atm` (`STLC_Exn_Definitions.v`) | Became a parameter (`typ_exn`, `atm`) and a hypothesis (`typ_fv typ_exn = ∅`, needed only for preservation). | `LN.ML.preservation_result`, `LN.STLC_Exn` |
-| 8 | `close_var_fresh_ind` in a comment of `CPS_Infrastructure.v` ("todo: prove and use") | Proved at every level and used. | `LN.CPS.close_var_fresh_ind` |
-| 9 | All 499 in-scope Rocq lemmas | None is false as stated; several have unused hypotheses (`term u` in every `subst_intro`; listed in the family READMEs). | |
-| 10 | Names | Every name declared in an in-scope Rocq file exists in the Lean family under the same name, except `open` (a Lean keyword), `relation` (Mathlib-style `Relation`), `fullred`/`fullred_regular` (identical to `beta`/`beta_regular`), and `open_rec_term_core`/`close_var_rec_open` (replaced by the `lc_at` route). The paper's names are `alias`es or `abbrev`s (`lc`, `open_lc`, `close_var_lc`, `bigstep`, …). Plan: https://github.com/briangmilnes/StochasticLambdaCalculus/blob/main/plans/LocallyNameless-Rocq-Names.md. | |
-
 ## Differences from the paper
 
 | # | Paper | Lean | Reason |
@@ -220,11 +190,3 @@ Differences in design:
 | 3 | environments grow to the right: `E, F, G`, `E, x : T` | TLC notation `E & F & G`, `E & x ~ T`; internally the lists `G ++ F ++ E`, `(x, T) :: E` | `E & F := F ++ E` keeps the paper's left-to-right order; the list head is the newest binding, and `E, x : T` is `(x, T) :: E`, as the paper says |
 | 4 | `(x : T) ∈ E` | `get x E = some T` | `get` returns the most recent binding; under `ok` it is the only one |
 | 5 | atomic types `A` | `typ.base n`, `n : ℕ` | |
-
-## Not yet modeled
-
-| # | Section | Topic |
-| - | ------- | ----- |
-| 1 | §2.1–§2.3 | named, locally named, and de Bruijn representations (motivation only) |
-| 2 | §3.5 | multi-substitution (described, not defined, in the paper) |
-| 3 | §4.3, §6.6 | introduction lemma and renaming lemma (`typing-abs-intro`, `typing rename`) |

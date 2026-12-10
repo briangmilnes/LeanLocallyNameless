@@ -5,7 +5,7 @@ Language, from the header of `ISK_Confluence.v` in Charguéraud's Rocq developme
 "NOT COMPLETE: contains only the diamond property for parallel reductions".
 
 The Rocq file is in
-https://github.com/charguer/formalmetacoq/tree/1308fc395d856f108b8902af060034ab0eac1a8b/ln;
+https://github.com/charguer/formalmetacoq/tree/master/ln;
 its line count is from `wc -l` at formalmetacoq commit `1308fc39`.
 ISK terms have no binders, so this family uses no locally nameless definitions (atoms,
 opening, local closure); it imports

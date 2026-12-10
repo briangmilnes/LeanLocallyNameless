@@ -8,7 +8,7 @@ and uses the Rocq names: `beta` (call-by-value reduction, an `abbrev` of Lambda'
 `abbrev`). Every lemma has its Rocq name.
 
 The Rocq development is in
-https://github.com/charguer/formalmetacoq/tree/1308fc395d856f108b8902af060034ab0eac1a8b/ln;
+https://github.com/charguer/formalmetacoq/tree/master/ln;
 line counts are from `wc -l` at formalmetacoq commit `1308fc39`.
 
 | # | Lean file | Lines | Theorems | Rocq file (lines / lemmas) | Main results |

@@ -3,7 +3,7 @@
 Language, from the headers of `Fsub_Part1A.v` and `Fsub_Definitions.v` in Charguéraud's Rocq
 development: "Preservation and Progress for System-F with Subtyping" and "Type Soundness for
 System-F with Subtyping". The Rocq development is in
-https://github.com/charguer/formalmetacoq/tree/1308fc395d856f108b8902af060034ab0eac1a8b/ln;
+https://github.com/charguer/formalmetacoq/tree/master/ln;
 line counts are from `wc -l` at formalmetacoq commit `1308fc39`.
 
 Four files are modeled. `Fsub_Definitions`, `Fsub_Infrastructure`, and `Fsub_Soundness` are in

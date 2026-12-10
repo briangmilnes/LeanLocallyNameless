@@ -2,7 +2,7 @@
 
 Language: untyped λ-terms in the locally nameless representation, with full β-reduction,
 call-by-value reduction, and parallel reduction. Charguéraud's Rocq development is in
-https://github.com/charguer/formalmetacoq/tree/1308fc395d856f108b8902af060034ab0eac1a8b/ln;
+https://github.com/charguer/formalmetacoq/tree/master/ln;
 line and lemma counts are from `wc -l` and `grep -cE '^(Lemma|Theorem|Corollary)'` at
 formalmetacoq commit `1308fc39`. Lean counts are `wc -l` and `grep -c '^theorem'`.
 

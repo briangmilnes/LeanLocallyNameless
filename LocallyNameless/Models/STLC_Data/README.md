@@ -7,7 +7,7 @@ simply-typed λ-calculus; `fix` binds 2 names and a pattern binds `pat_arity p` 
 is the first family with multiple binders (paper §7.1): bound variables are pairs `bvar i j`,
 opening takes a list of terms, and freshness is TLC's `fresh L n xs` (`fresh_names` in
 `LibVar.lean`). The Rocq development is in
-https://github.com/charguer/formalmetacoq/tree/1308fc395d856f108b8902af060034ab0eac1a8b/ln;
+https://github.com/charguer/formalmetacoq/tree/master/ln;
 line counts are from `wc -l` at formalmetacoq commit `1308fc39`.
 
 All three files are modeled, in `namespace LN.STLC_Data`. They build with 0 errors, 0 warnings,
@@ -19,7 +19,7 @@ All three files are modeled, in `namespace LN.STLC_Data`. They build with 0 erro
 | 1 | `STLC_Data_Definitions.lean` | 257 | 1 (`hpow_eq_opens`) | `STLC_Data_Definitions.v` (307 / 0) |
 | 2 | `STLC_Data_Infrastructure.lean` | 531 | 30 | `STLC_Data_Infrastructure.v` (434 / 26) |
 | 3 | `STLC_Data_Soundness.lean` | 279 | 6 | `STLC_Data_Soundness.v` (161 / 6) |
-| | Total | 1067 | 37 | 902 / 32 |
+| | Total | 1,067 | 37 | 902 / 32 |
 
 All 32 lemmas of the Rocq files are proved under the Rocq names; none is "not needed". The Rocq
 tactics `gather_vars`, `pick_fresh`, `pick_freshes`, and `apply_fresh` are the `LibLN.lean`

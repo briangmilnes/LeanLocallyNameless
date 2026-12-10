@@ -4,7 +4,7 @@ Language, from the header of `STLC_Ref_Definitions.v` in Charguéraud's Rocq dev
 Besides `ref`, `get`, and `set` it has unit, natural-number literals, and a nondeterministic
 `rand n`, which steps to any `m < max 1 n`.
 The Rocq development is in
-https://github.com/charguer/formalmetacoq/tree/1308fc395d856f108b8902af060034ab0eac1a8b/ln;
+https://github.com/charguer/formalmetacoq/tree/master/ln;
 line counts are from `wc -l` at formalmetacoq commit `1308fc39`.
 
 All four files in scope are modeled, in `namespace LN.STLC_Ref`. They build with 0 errors,
