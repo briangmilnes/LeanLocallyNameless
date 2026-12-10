@@ -1,6 +1,5 @@
 # BigStep: equivalence of big-step and call-by-value small-step reduction
 
-
 Language, from the header of `BigStep_Definitions.v` in Charguéraud's Rocq development: "Equivalence of big-step
 and small-step in call-by-value", on pure λ-terms. Terms, opening, local closure, `value`,
 and `cbv` are shared with `Models/Lambda/`. The family is in `namespace LN.BigStep`

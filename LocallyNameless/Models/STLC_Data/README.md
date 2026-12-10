@@ -1,6 +1,5 @@
 # STLC_Data: STLC with datatypes
 
-
 Language, from the header of `STLC_Data_Definitions.v` in Charguéraud's Rocq development: "Safety
 for STLC with Datatypes".
 The language adds `fix`, unit, pairs, sums, and `match t1 p e t2` with nested patterns to the

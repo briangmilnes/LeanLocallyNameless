@@ -1,6 +1,5 @@
 # Fsub: System F with subtyping
 
-
 Language, from the headers of `Fsub_Part1A.v` and `Fsub_Definitions.v` in Charguéraud's Rocq
 development: "Preservation and Progress for System-F with Subtyping" and "Type Soundness for
 System-F with Subtyping". The Rocq development is in

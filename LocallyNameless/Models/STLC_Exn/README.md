@@ -1,6 +1,5 @@
 # STLC_Exn: STLC with exceptions
 
-
 Language, from the header of `STLC_Exn_Definitions.v` in Charguéraud's Rocq development: "Safety
 for STLC with Exceptions". The Rocq development is in
 https://github.com/charguer/formalmetacoq/tree/1308fc395d856f108b8902af060034ab0eac1a8b/ln;

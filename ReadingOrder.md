@@ -1,6 +1,5 @@
 # LocallyNameless reading order
 
-
 Four reading lists and a table of results:
 
 1. the paper, section by section, with the Lean file that formalizes each section;

@@ -1,6 +1,5 @@
 # Lambda: the pure λ-calculus
 
-
 Language: untyped λ-terms in the locally nameless representation, with full β-reduction,
 call-by-value reduction, and parallel reduction. Charguéraud's Rocq development is in
 https://github.com/charguer/formalmetacoq/tree/1308fc395d856f108b8902af060034ab0eac1a8b/ln;

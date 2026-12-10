@@ -1,6 +1,5 @@
 # ISK: the ISK system
 
-
 Language, from the header of `ISK_Confluence.v` in Charguéraud's Rocq development:
 "Confluence property for parallel reductions in the ISK system". The header marks the file
 "NOT COMPLETE: contains only the diamond property for parallel reductions".

@@ -1,6 +1,5 @@
 # STLC_Ref: STLC with references
 
-
 Language, from the header of `STLC_Ref_Definitions.v` in Charguéraud's Rocq development: "Safety for STLC with References".
 Besides `ref`, `get`, and `set` it has unit, natural-number literals, and a nondeterministic
 `rand n`, which steps to any `m < max 1 n`.

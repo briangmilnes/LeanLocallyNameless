@@ -1,6 +1,5 @@
 # STLC_Core: the simply-typed λ-calculus, call-by-value
 
-
 Language, from the header of `STLC_Core_Definitions.v` in Charguéraud's Rocq development: "Safety for Simply Typed
 Lambda Calculus (CBV)". Terms, `value`, `cbv`, and `beta` are those of `Models/Lambda/`.
 The Rocq development is in

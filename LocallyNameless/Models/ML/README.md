@@ -1,6 +1,5 @@
 # ML: mini-ML
 
-
 Language, from the header of `ML_Definitions.v` in Charguéraud's Rocq development:
 "Preservation and Progress for mini-ML (CBV)". Types with ML type schemes (let-polymorphism);
 terms with patterns, `let`, recursive functions, natural numbers and addition, pairs, sums,

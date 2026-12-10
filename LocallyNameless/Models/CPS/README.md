@@ -1,6 +1,5 @@
 # CPS: correctness of the CPS transformation
 
-
 Language, from the header of `CPS_Definitions.v` in Charguéraud's Rocq development: "Correctness of the
 CPS-transformation", on λ-terms with constants. Paper: Charguéraud 2012, §5.5 and §6.9 — the
 first recursive function on terms in the Rocq development that needs fresh names.

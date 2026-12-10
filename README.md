@@ -1,6 +1,5 @@
 # Locally nameless representation in Lean
 
-
 A Lean 4 model of Arthur Charguéraud, "The Locally Nameless Representation", Journal of
 Automated Reasoning 49(3), 2012 (https://doi.org/10.1007/s10817-011-9225-2), and of the 11
 families of Charguéraud's Rocq development

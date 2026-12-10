@@ -1,6 +1,5 @@
 # CoC: Calculus of Constructions
 
-
 Language, from the header of `CoC_Definitions.v` in Charguéraud's Rocq development: "Calculus
 of Constructions". The Rocq development is in
 https://github.com/charguer/formalmetacoq/tree/1308fc395d856f108b8902af060034ab0eac1a8b/ln;
